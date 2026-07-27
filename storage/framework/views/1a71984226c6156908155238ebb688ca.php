@@ -6,12 +6,12 @@
         <div class="grid grid-cols-5 items-center gap-2">
             <div class="col-span-2 flex flex-col gap-0.5">
                 <label for="dividendInput" class="text-[10px] font-bold uppercase text-slate-400">Dibagi</label>
-                <input type="number" id="dividendInput" value="24" min="1" max="99999" class="w-full p-2 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg font-mono text-base sm:text-lg font-bold text-center outline-none focus:ring-2 focus:ring-indigo-500" required>
+                <input type="number" id="dividendInput" value="24" min="1" max="99999" step="1" pattern="[0-9]*" inputmode="numeric" class="w-full p-2 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg font-mono text-base sm:text-lg font-bold text-center outline-none focus:ring-2 focus:ring-indigo-500" required>
             </div>
             <div class="col-span-1 text-center font-mono text-xl font-extrabold text-indigo-600 dark:text-indigo-400 pt-3">÷</div>
             <div class="col-span-2 flex flex-col gap-0.5">
                 <label for="divisorInput" class="text-[10px] font-bold uppercase text-slate-400">Pembagi</label>
-                <input type="number" id="divisorInput" value="2" min="1" max="999" class="w-full p-2 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg font-mono text-base sm:text-lg font-bold text-center outline-none focus:ring-2 focus:ring-indigo-500" required>
+                <input type="number" id="divisorInput" value="2" min="1" max="999" step="1" pattern="[0-9]*" inputmode="numeric" class="w-full p-2 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg font-mono text-base sm:text-lg font-bold text-center outline-none focus:ring-2 focus:ring-indigo-500" required>
             </div>
         </div>
 
@@ -55,7 +55,7 @@
     </div>
 
     <!-- Interactive Step Calculator Box -->
-    <div id="interactiveStepBox" class="p-3 bg-emerald-50 dark:bg-emerald-950/30 border-2 border-emerald-500/40 rounded-xl flex flex-col gap-2 shrink-0">
+    <div id="interactiveStepBox" class="sticky top-0 z-20 p-3 bg-emerald-50/95 dark:bg-slate-900/95 border-2 border-emerald-500/60 rounded-xl flex flex-col gap-2 shrink-0 shadow-md backdrop-blur-md">
         <div class="flex items-center justify-between">
             <span class="px-2 py-0.5 bg-emerald-600 text-white text-[10px] font-extrabold uppercase rounded-full" id="stepCounterBadge">Langkah 1</span>
             <h3 class="text-xs font-bold" id="stepInstructionTitle">Cari Pengali</h3>
@@ -69,7 +69,7 @@
         <div class="flex items-center justify-center gap-1.5 p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-inner">
             <span class="font-mono text-base font-bold" id="formulaDivisor">2</span>
             <span class="font-mono text-base text-slate-400">×</span>
-            <input type="number" id="userMultiplierInput" class="w-20 text-center p-1 bg-slate-100 dark:bg-slate-800 border-2 border-emerald-500 rounded font-mono text-base font-bold text-emerald-600 outline-none" placeholder="10" min="1" autofocus>
+            <input type="number" id="userMultiplierInput" class="w-20 text-center p-1 bg-slate-100 dark:bg-slate-800 border-2 border-emerald-500 rounded font-mono text-base font-bold text-emerald-600 outline-none" placeholder="10" min="1" step="1" pattern="[0-9]*" inputmode="numeric" autofocus>
             <span class="font-mono text-base text-slate-400">=</span>
             <span class="font-mono text-base font-bold text-purple-600 min-w-[35px] text-center" id="multiplierResultPreview">?</span>
         </div>
@@ -87,7 +87,7 @@
     </div>
 
     <!-- Auto Play Controls -->
-    <div id="autoControlsBox" class="p-3 bg-indigo-50 dark:bg-indigo-950/30 border-2 border-indigo-500/40 rounded-xl flex flex-col gap-2 shrink-0 hidden">
+    <div id="autoControlsBox" class="sticky top-0 z-20 p-3 bg-indigo-50/95 dark:bg-slate-900/95 border-2 border-indigo-500/60 rounded-xl flex flex-col gap-2 shrink-0 hidden shadow-md backdrop-blur-md">
         <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Animasi Otomatis
         </div>

@@ -265,6 +265,26 @@ export function initMath2App() {
         if (userMultiplierInput) userMultiplierInput.focus();
     }
 
+    function restrictDigitsOnly(...inputs) {
+        inputs.forEach(inputEl => {
+            if (!inputEl) return;
+            inputEl.addEventListener('keydown', (e) => {
+                if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+                if (['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Enter', 'Home', 'End'].includes(e.key)) return;
+                if (!/^[0-9]$/.test(e.key)) {
+                    e.preventDefault();
+                }
+            });
+            inputEl.addEventListener('input', () => {
+                if (/[^0-9]/.test(inputEl.value)) {
+                    inputEl.value = inputEl.value.replace(/[^0-9]/g, '');
+                }
+            });
+        });
+    }
+
+    restrictDigitsOnly(dividendInput, divisorInput, userMultiplierInput);
+
     function triggerInputChange() {
         if (userMultiplierInput && userMultiplierInput.value.trim().length > 0) {
             visualizer.startTimer();
